@@ -1,0 +1,195 @@
+10:43:00.848 | INFO    | Flow run 'fresh-donkey' - Beginning flow run 'fresh-donkey' for flow 'hw4-spark-yarn'
+10:43:00.858 | INFO    | Flow run 'fresh-donkey' - View at http://127.0.0.1:4200/runs/flow-run/74422705-b057-473f-a6c3-95fe9adc930a
+10:43:02.846 | INFO    | Task run 'check-yarn-environment-44e' - Found 3 RUNNING YARN node(s) using /home/hadoop/hadoop/etc/hadoop
+10:43:02.849 | INFO    | Task run 'check-yarn-environment-44e' - Finished in state Completed()
+10:43:02.854 | INFO    | Task run 'submit-spark-on-yarn-ea5' - Submitting /home/hadoop/hw4_part1/spark_smoke.py to YARN. Spark client log: /home/hadoop/hw4_part1/logs/74422705-b057-473f-a6c3-95fe9adc930a/spark-submit.log
+10:44:39.837 | ERROR   | Task run 'submit-spark-on-yarn-ea5' - Task run failed with exception: RuntimeError('spark-submit exited with code 1 for application_1791832174044_0019. See /home/hadoop/hw4_part1/logs/74422705-b057-473f-a6c3-95fe9adc930a/spark-submit.log.\n26/11/19 10:44:39 INFO Client: \n\t client token: N/A\n\t diagnostics: User application exited with status 1\n\t ApplicationMaster host: team-31-nn\n\t ApplicationMaster RPC port: 39483\n\t queue: root.default\n\t start time: 1795085038402\n\t final status: FAILED\n\t tracking URL: http://team-31-nn:8088/proxy/application_1791832174044_0019/\n\t user: hadoop\n26/11/19 10:44:39 ERROR Client: Application diagnostics message: User application exited with status 1\nException in thread "main" org.apache.spark.SparkException: Application application_1791832174044_0019 finished with failed status\n\tat org.apache.spark.deploy.yarn.Client.run(Client.scala:1312)\n\tat org.apache.spark.deploy.yarn.YarnClusterApplication.start(Client.scala:1745)\n\tat org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:1034)\n\tat org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:199)\n\tat org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:222)\n\tat org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)\n\tat org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1125)\n\tat org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1134)\n\tat org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)\n26/11/19 10:44:39 INFO ShutdownHookManager: Shutdown hook called\n26/11/19 10:44:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-b3c55591-4045-4c8b-9e62-7c28f8ce1915\n26/11/19 10:44:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-58a51855-14ca-4d13-9831-2222e287b5f3')
+Traceback (most recent call last):
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/task_engine.py", line 1072, in run_context
+    yield self
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/utilities/callables/__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/flow.py", line 41, in submit
+    app_id = submit_application(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/spark_runner.py", line 133, in submit_application
+    raise RuntimeError(
+RuntimeError: spark-submit exited with code 1 for application_1791832174044_0019. See /home/hadoop/hw4_part1/logs/74422705-b057-473f-a6c3-95fe9adc930a/spark-submit.log.
+26/11/19 10:44:39 INFO Client: 
+         client token: N/A
+         diagnostics: User application exited with status 1
+         ApplicationMaster host: team-31-nn
+         ApplicationMaster RPC port: 39483
+         queue: root.default
+         start time: 1795085038402
+         final status: FAILED
+         tracking URL: http://team-31-nn:8088/proxy/application_1791832174044_0019/
+         user: hadoop
+26/11/19 10:44:39 ERROR Client: Application diagnostics message: User application exited with status 1
+Exception in thread "main" org.apache.spark.SparkException: Application application_1791832174044_0019 finished with failed status
+        at org.apache.spark.deploy.yarn.Client.run(Client.scala:1312)
+        at org.apache.spark.deploy.yarn.YarnClusterApplication.start(Client.scala:1745)
+        at org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:1034)
+        at org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:199)
+        at org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:222)
+        at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)
+        at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1125)
+        at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1134)
+        at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+26/11/19 10:44:39 INFO ShutdownHookManager: Shutdown hook called
+26/11/19 10:44:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-b3c55591-4045-4c8b-9e62-7c28f8ce1915
+26/11/19 10:44:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-58a51855-14ca-4d13-9831-2222e287b5f3
+10:44:39.902 | ERROR   | Task run 'submit-spark-on-yarn-ea5' - Finished in state Failed('Task run encountered an exception RuntimeError: spark-submit exited with code 1 for application_1791832174044_0019. See /home/hadoop/hw4_part1/logs/74422705-b057-473f-a6c3-95fe9adc930a/spark-submit.log.\n26/11/19 10:44:39 INFO Client: \n\t client token: N/A\n\t diagnostics: User application exited with status 1\n\t ApplicationMaster host: team-31-nn\n\t ApplicationMaster RPC port: 39483\n\t queue: root.default\n\t start time: 1795085038402\n\t final status: FAILED\n\t tracking URL: http://team-31-nn:8088/proxy/application_1791832174044_0019/\n\t user: hadoop\n26/11/19 10:44:39 ERROR Client: Application diagnostics message: User application exited with status 1\nException in thread "main" org.apache.spark.SparkException: Application application_1791832174044_0019 finished with failed status\n\tat org.apache.spark.deploy.yarn.Client.run(Client.scala:1312)\n\tat org.apache.spark.deploy.yarn.YarnClusterApplication.start(Client.scala:1745)\n\tat org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:1034)\n\tat org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:199)\n\tat org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:222)\n\tat org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)\n\tat org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1125)\n\tat org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1134)\n\tat org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)\n26/11/19 10:44:39 INFO ShutdownHookManager: Shutdown hook called\n26/11/19 10:44:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-b3c55591-4045-4c8b-9e62-7c28f8ce1915\n26/11/19 10:44:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-58a51855-14ca-4d13-9831-2222e287b5f3')
+10:44:39.903 | ERROR   | Flow run 'fresh-donkey' - Encountered exception during execution: RuntimeError('spark-submit exited with code 1 for application_1791832174044_0019. See /home/hadoop/hw4_part1/logs/74422705-b057-473f-a6c3-95fe9adc930a/spark-submit.log.\n26/11/19 10:44:39 INFO Client: \n\t client token: N/A\n\t diagnostics: User application exited with status 1\n\t ApplicationMaster host: team-31-nn\n\t ApplicationMaster RPC port: 39483\n\t queue: root.default\n\t start time: 1795085038402\n\t final status: FAILED\n\t tracking URL: http://team-31-nn:8088/proxy/application_1791832174044_0019/\n\t user: hadoop\n26/11/19 10:44:39 ERROR Client: Application diagnostics message: User application exited with status 1\nException in thread "main" org.apache.spark.SparkException: Application application_1791832174044_0019 finished with failed status\n\tat org.apache.spark.deploy.yarn.Client.run(Client.scala:1312)\n\tat org.apache.spark.deploy.yarn.YarnClusterApplication.start(Client.scala:1745)\n\tat org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:1034)\n\tat org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:199)\n\tat org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:222)\n\tat org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)\n\tat org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1125)\n\tat org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1134)\n\tat org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)\n26/11/19 10:44:39 INFO ShutdownHookManager: Shutdown hook called\n26/11/19 10:44:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-b3c55591-4045-4c8b-9e62-7c28f8ce1915\n26/11/19 10:44:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-58a51855-14ca-4d13-9831-2222e287b5f3')
+Traceback (most recent call last):
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/flow_engine.py", line 1372, in run_context
+    yield self
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/flow_engine.py", line 2173, in run_flow_sync
+    engine.call_flow_fn()
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/flow_engine.py", line 1394, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/utilities/callables/__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/flow.py", line 67, in spark_yarn_flow
+    app_id = submit(app, app_args or [], log_dir)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/task_engine.py", line 2054, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/task_engine.py", line 1780, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/task_engine.py", line 636, in result
+    raise self._raised
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/task_engine.py", line 1072, in run_context
+    yield self
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/utilities/callables/__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/flow.py", line 41, in submit
+    app_id = submit_application(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/spark_runner.py", line 133, in submit_application
+    raise RuntimeError(
+RuntimeError: spark-submit exited with code 1 for application_1791832174044_0019. See /home/hadoop/hw4_part1/logs/74422705-b057-473f-a6c3-95fe9adc930a/spark-submit.log.
+26/11/19 10:44:39 INFO Client: 
+         client token: N/A
+         diagnostics: User application exited with status 1
+         ApplicationMaster host: team-31-nn
+         ApplicationMaster RPC port: 39483
+         queue: root.default
+         start time: 1795085038402
+         final status: FAILED
+         tracking URL: http://team-31-nn:8088/proxy/application_1791832174044_0019/
+         user: hadoop
+26/11/19 10:44:39 ERROR Client: Application diagnostics message: User application exited with status 1
+Exception in thread "main" org.apache.spark.SparkException: Application application_1791832174044_0019 finished with failed status
+        at org.apache.spark.deploy.yarn.Client.run(Client.scala:1312)
+        at org.apache.spark.deploy.yarn.YarnClusterApplication.start(Client.scala:1745)
+        at org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:1034)
+        at org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:199)
+        at org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:222)
+        at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)
+        at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1125)
+        at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1134)
+        at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+26/11/19 10:44:39 INFO ShutdownHookManager: Shutdown hook called
+26/11/19 10:44:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-b3c55591-4045-4c8b-9e62-7c28f8ce1915
+26/11/19 10:44:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-58a51855-14ca-4d13-9831-2222e287b5f3
+10:44:40.042 | INFO    | Flow run 'fresh-donkey' - Finished in state Failed('Flow run encountered an exception: RuntimeError: spark-submit exited with code 1 for application_1791832174044_0019. See /home/hadoop/hw4_part1/logs/74422705-b057-473f-a6c3-95fe9adc930a/spark-submit.log.\n26/11/19 10:44:39 INFO Client: \n\t client token: N/A\n\t diagnostics: User application exited with status 1\n\t ApplicationMaster host: team-31-nn\n\t ApplicationMaster RPC port: 39483\n\t queue: root.default\n\t start time: 1795085038402\n\t final status: FAILED\n\t tracking URL: http://team-31-nn:8088/proxy/application_1791832174044_0019/\n\t user: hadoop\n26/11/19 10:44:39 ERROR Client: Application diagnostics message: User application exited with status 1\nException in thread "main" org.apache.spark.SparkException: Application application_1791832174044_0019 finished with failed status\n\tat org.apache.spark.deploy.yarn.Client.run(Client.scala:1312)\n\tat org.apache.spark.deploy.yarn.YarnClusterApplication.start(Client.scala:1745)\n\tat org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:1034)\n\tat org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:199)\n\tat org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:222)\n\tat org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)\n\tat org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1125)\n\tat org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1134)\n\tat org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)\n26/11/19 10:44:39 INFO ShutdownHookManager: Shutdown hook called\n26/11/19 10:44:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-b3c55591-4045-4c8b-9e62-7c28f8ce1915\n26/11/19 10:44:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-58a51855-14ca-4d13-9831-2222e287b5f3')
+Traceback (most recent call last):
+  File "/home/hadoop/hw4_part1/flow.py", line 91, in <module>
+    main()
+  File "/home/hadoop/hw4_part1/flow.py", line 87, in main
+    spark_yarn_flow(args.app, args.app_args)
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/flows.py", line 1912, in __call__
+    return run_flow(
+           ^^^^^^^^^
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/flow_engine.py", line 2332, in run_flow
+    ret_val = run_flow_sync(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/flow_engine.py", line 2175, in run_flow_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/flow_engine.py", line 817, in result
+    raise self._raised
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/flow_engine.py", line 1372, in run_context
+    yield self
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/flow_engine.py", line 2173, in run_flow_sync
+    engine.call_flow_fn()
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/flow_engine.py", line 1394, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/utilities/callables/__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/flow.py", line 67, in spark_yarn_flow
+    app_id = submit(app, app_args or [], log_dir)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/task_engine.py", line 2054, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/task_engine.py", line 1780, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/task_engine.py", line 636, in result
+    raise self._raised
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/task_engine.py", line 1072, in run_context
+    yield self
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/.venv/lib/python3.12/site-packages/prefect/utilities/callables/__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/flow.py", line 41, in submit
+    app_id = submit_application(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/hadoop/hw4_part1/spark_runner.py", line 133, in submit_application
+    raise RuntimeError(
+RuntimeError: spark-submit exited with code 1 for application_1791832174044_0019. See /home/hadoop/hw4_part1/logs/74422705-b057-473f-a6c3-95fe9adc930a/spark-submit.log.
+26/11/19 10:44:39 INFO Client: 
+	 client token: N/A
+	 diagnostics: User application exited with status 1
+	 ApplicationMaster host: team-31-nn
+	 ApplicationMaster RPC port: 39483
+	 queue: root.default
+	 start time: 1795085038402
+	 final status: FAILED
+	 tracking URL: http://team-31-nn:8088/proxy/application_1791832174044_0019/
+	 user: hadoop
+26/11/19 10:44:39 ERROR Client: Application diagnostics message: User application exited with status 1
+Exception in thread "main" org.apache.spark.SparkException: Application application_1791832174044_0019 finished with failed status
+	at org.apache.spark.deploy.yarn.Client.run(Client.scala:1312)
+	at org.apache.spark.deploy.yarn.YarnClusterApplication.start(Client.scala:1745)
+	at org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:1034)
+	at org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:199)
+	at org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:222)
+	at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)
+	at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1125)
+	at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1134)
+	at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+26/11/19 10:44:39 INFO ShutdownHookManager: Shutdown hook called
+26/11/19 10:44:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-b3c55591-4045-4c8b-9e62-7c28f8ce1915
+26/11/19 10:44:39 INFO ShutdownHookManager: Deleting directory /tmp/spark-58a51855-14ca-4d13-9831-2222e287b5f3

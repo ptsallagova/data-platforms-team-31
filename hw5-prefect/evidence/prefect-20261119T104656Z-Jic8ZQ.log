@@ -1,0 +1,10 @@
+10:46:59.483 | INFO    | Flow run 'utopian-quetzal' - Beginning flow run 'utopian-quetzal' for flow 'hw4-spark-yarn'
+10:46:59.500 | INFO    | Flow run 'utopian-quetzal' - View at http://127.0.0.1:4200/runs/flow-run/74438bd7-b401-473f-9460-0c06e9a8c6cf
+10:47:03.110 | INFO    | Task run 'check-yarn-environment-741' - Found 3 RUNNING YARN node(s) using /home/hadoop/hadoop/etc/hadoop
+10:47:03.114 | INFO    | Task run 'check-yarn-environment-741' - Finished in state Completed()
+10:47:03.119 | INFO    | Task run 'submit-spark-on-yarn-2a0' - Submitting /home/hadoop/hw4_part1/spark_smoke.py to YARN. Spark client log: /home/hadoop/hw4_part1/logs/74438bd7-b401-473f-9460-0c06e9a8c6cf/spark-submit.log
+10:48:38.458 | INFO    | Task run 'submit-spark-on-yarn-2a0' - spark-submit completed for application_1791832174044_0020
+10:48:38.462 | INFO    | Task run 'submit-spark-on-yarn-2a0' - Finished in state Completed()
+10:48:42.260 | INFO    | Task run 'verify-yarn-application-3d6' - Finished in state Completed()
+10:48:42.261 | INFO    | Flow run 'utopian-quetzal' - HW4_SUCCESS application_id=application_1791832174044_0020 state=FINISHED final_state=SUCCEEDED logs=/home/hadoop/hw4_part1/logs/74438bd7-b401-473f-9460-0c06e9a8c6cf
+10:48:42.328 | INFO    | Flow run 'utopian-quetzal' - Finished in state Completed()

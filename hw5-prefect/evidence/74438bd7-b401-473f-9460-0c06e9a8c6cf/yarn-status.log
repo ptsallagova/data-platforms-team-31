@@ -1,0 +1,29 @@
+YARN status attempt 1 for application_1791832174044_0020
+2026-11-19 10:48:41,444 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at team-31-nn/10.31.0.11:8032
+2026-11-19 10:48:42,186 INFO conf.Configuration: resource-types.xml not found
+2026-11-19 10:48:42,187 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+Application Report : 
+	Application-Id : application_1791832174044_0020
+	Application-Name : spark_smoke.py
+	Application-Type : SPARK
+	User : hadoop
+	Queue : root.default
+	Application Priority : 0
+	Start-Time : 1795085279916
+	Finish-Time : 1795085317706
+	Progress : 100%
+	State : FINISHED
+	Final-State : SUCCEEDED
+	Tracking-URL : N/A
+	RPC Port : 34097
+	AM Host : team-31-00
+	Aggregate Resource Allocation : 61639 MB-seconds, 59 vcore-seconds
+	Aggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds
+	Log Aggregation Status : SUCCEEDED
+	Diagnostics : 
+	Unmanaged Application : false
+	Application Node Label Expression : <Not set>
+	AM container Node Label Expression : <DEFAULT_PARTITION>
+	TimeoutType : LIFETIME	ExpiryTime : UNLIMITED	RemainingTime : -1seconds
+
+
