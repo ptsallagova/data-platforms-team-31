@@ -82,7 +82,7 @@ def log_tail(log_path):
         return "\n".join(log.read().decode("utf-8", errors="replace").splitlines()[-24:])
 
 
-def submit_application(env, app, app_args, log_dir):
+def submit_application(env, app, app_args, log_dir, py_files=None):
     timeout = int(env.get("HW4_SPARK_TIMEOUT_SECONDS") or "600")
     if timeout <= 0:
         raise ValueError("HW4_SPARK_TIMEOUT_SECONDS must be a positive integer")
@@ -102,9 +102,10 @@ def submit_application(env, app, app_args, log_dir):
         "--conf", "spark.sql.shuffle.partitions=2",
         "--conf", f"spark.pyspark.python={python}",
         "--conf", f"spark.pyspark.driver.python={python}",
-        str(app),
-        *app_args,
     ]
+    if py_files:
+        command.extend(["--py-files", ",".join(py_files)])
+    command.extend([str(app), *app_args])
 
     log_path = log_dir / "spark-submit.log"
     try:

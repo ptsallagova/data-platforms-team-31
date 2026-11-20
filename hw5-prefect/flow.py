@@ -31,7 +31,7 @@ def preflight(app: Path) -> None:
 
 
 @task(name="submit-spark-on-yarn", retries=0, cache_policy=NO_CACHE)
-def submit(app: Path, app_args: list[str], log_dir: Path) -> str:
+def submit(app: Path, app_args: list[str], log_dir: Path, py_files: list[str] | None = None) -> str:
     logger = get_run_logger()
     logger.info(
         "Submitting %s to YARN. Spark client log: %s",
@@ -39,7 +39,7 @@ def submit(app: Path, app_args: list[str], log_dir: Path) -> str:
         log_dir / "spark-submit.log",
     )
     app_id = submit_application(
-        cluster_environment(os.environ), app, app_args, log_dir
+        cluster_environment(os.environ), app, app_args, log_dir, py_files=py_files
     )
     logger.info("spark-submit completed for %s", app_id)
     return app_id
@@ -56,6 +56,7 @@ def verify(app_id: str, log_dir: Path) -> dict[str, str]:
 def spark_yarn_flow(
     app_path: str = str(PROJECT_DIR / "spark_smoke.py"),
     app_args: list[str] | None = None,
+    py_files: list[str] | None = None,
 ) -> dict[str, str]:
     app = Path(app_path).expanduser().resolve()
     preflight(app)
@@ -64,7 +65,7 @@ def spark_yarn_flow(
     log_dir = log_root.expanduser().resolve() / flow_run.id
     log_dir.mkdir(parents=True, exist_ok=True)
 
-    app_id = submit(app, app_args or [], log_dir)
+    app_id = submit(app, app_args or [], log_dir, py_files)
     receipt = verify(app_id, log_dir)
 
     get_run_logger().info(
