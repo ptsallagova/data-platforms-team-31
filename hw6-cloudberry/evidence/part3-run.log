@@ -1,0 +1,117 @@
+Начало запуска (UTC): 2026-12-08T13:42:06Z
+psql (Apache Cloudberry) 14.10
+Pager usage is off.
+Null display is "[NULL]".
+BEGIN
+1. Подключение и структура
+ db_user | database_name 
+---------+---------------
+ team31  | idp
+(1 row)
+
+                                                     Table "team31.team31_taxi"
+     Column      |            Type             | Collation | Nullable | Default | Storage | Compression | Stats target | Description 
+-----------------+-----------------------------+-----------+----------+---------+---------+-------------+--------------+-------------
+ pickup_day      | date                        |           |          |         | plain   |             |              | 
+ pickup_zone_id  | integer                     |           |          |         | plain   |             |              | 
+ passenger_count | numeric                     |           |          |         | main    |             |              | 
+ trip_distance   | numeric                     |           |          |         | main    |             |              | 
+ amount_cents    | integer                     |           |          |         | plain   |             |              | 
+ vendor_id       | integer                     |           |          |         | plain   |             |              | 
+ pickup_at       | timestamp without time zone |           |          |         | plain   |             |              | 
+ dropoff_at      | timestamp without time zone |           |          |         | plain   |             |              | 
+Distributed by: (pickup_at)
+Access method: heap
+
+                                           Table "public.taxi_zones"
+    Column    |  Type   | Collation | Nullable | Default | Storage  | Compression | Stats target | Description 
+--------------+---------+-----------+----------+---------+----------+-------------+--------------+-------------
+ location_id  | integer |           |          |         | plain    |             |              | 
+ borough      | text    |           |          |         | extended |             |              | 
+ zone         | text    |           |          |         | extended |             |              | 
+ service_zone | text    |           |          |         | extended |             |              | 
+Distributed by: (location_id)
+Access method: heap
+
+DO
+2. Объем, период и общая сумма
+ trips_count |    first_pickup     |     last_pickup     | amount_total 
+-------------+---------------------+---------------------+--------------
+      100000 | 2002-12-31 22:59:39 | 2024-01-03 22:46:45 |   3004380.42
+(1 row)
+
+ pickup_year | trips_count |    first_pickup     |     last_pickup     
+-------------+-------------+---------------------+---------------------
+        2002 |           2 | 2002-12-31 22:59:39 | 2002-12-31 22:59:39
+        2009 |           1 | 2009-01-01 23:58:40 | 2009-01-01 23:58:40
+        2023 |          10 | 2023-12-31 23:39:17 | 2023-12-31 23:58:37
+        2024 |       99987 | 2024-01-01 00:00:00 | 2024-01-03 22:46:45
+(4 rows)
+
+3. смотрим качество данных 
+ null_amount | negative_amount | null_distance | zero_distance | negative_distance 
+-------------+-----------------+---------------+---------------+-------------------
+           0 |            1586 |             0 |          1811 |                 0
+(1 row)
+
+4. Проверка справочника и JOIN
+ duplicate_zone_ids | rows_after_join | matched_trips | null_zone_id | unmatched_trips 
+--------------------+-----------------+---------------+--------------+-----------------
+                  0 |          100000 |        100000 |            0 |               0
+(1 row)
+
+5. Запрос без JOIN
+ pickup_hour | trips_count | trips_share_pct | amount_total | avg_amount | avg_distance 
+-------------+-------------+-----------------+--------------+------------+--------------
+           0 |        6461 |            6.46 |    183096.58 |      28.34 |        3.334
+           1 |        6160 |            6.16 |    164619.64 |      26.72 |        3.039
+           2 |        5724 |            5.72 |    151186.67 |      26.41 |        3.104
+           3 |        4162 |            4.16 |    110833.64 |      26.63 |        3.334
+           4 |        2374 |            2.37 |     66176.15 |      27.88 |        3.820
+           5 |        1666 |            1.67 |     58387.85 |      35.05 |        5.624
+           6 |        2220 |            2.22 |     80819.82 |      36.41 |        6.018
+           7 |        3609 |            3.61 |    121684.48 |      33.72 |        5.341
+           8 |        4422 |            4.42 |    135254.29 |      30.59 |        4.891
+           9 |        5158 |            5.16 |    152539.21 |      29.57 |        4.157
+          10 |        6103 |            6.10 |    177706.11 |      29.12 |        4.140
+          11 |        7006 |            7.01 |    191713.68 |      27.36 |        3.671
+          12 |        7708 |            7.71 |    216602.92 |      28.10 |        3.764
+          13 |        6327 |            6.33 |    181359.49 |      28.66 |        4.015
+          14 |        3827 |            3.83 |    118056.82 |      30.85 |        4.385
+          15 |        3970 |            3.97 |    125852.29 |      31.70 |        4.627
+          16 |        4149 |            4.15 |    135526.82 |      32.66 |        4.655
+          17 |        3663 |            3.66 |    113704.87 |      31.04 |        4.281
+          18 |        3481 |            3.48 |    108007.52 |      31.03 |        4.443
+          19 |        3180 |            3.18 |    102771.84 |      32.32 |        4.778
+          20 |        2742 |            2.74 |     90195.38 |      32.89 |        4.834
+          21 |        2315 |            2.32 |     76370.47 |      32.99 |        5.055
+          22 |        2105 |            2.11 |     80945.42 |      38.45 |        6.186
+          23 |        1468 |            1.47 |     60968.46 |      41.53 |        6.950
+(24 rows)
+
+6. Запрос с JOIN: топ-10 зон посадки 
+ pickup_zone_id |  borough  |         pickup_zone          | trips_count | amount_total | avg_distance 
+----------------+-----------+------------------------------+-------------+--------------+--------------
+            132 | Queens    | JFK Airport                  |        8035 |    620416.07 |       15.640
+            186 | Manhattan | Penn Station/Madison Sq West |        4302 |    102142.93 |        2.600
+            161 | Manhattan | Midtown Center               |        4073 |    103208.12 |        3.108
+            138 | Queens    | LaGuardia Airport            |        3879 |    238102.51 |        9.461
+            237 | Manhattan | Upper East Side South        |        3360 |     63214.83 |        2.164
+            162 | Manhattan | Midtown East                 |        3345 |     79597.89 |        2.745
+             48 | Manhattan | Clinton East                 |        3104 |     79110.28 |        3.147
+            236 | Manhattan | Upper East Side North        |        3093 |     61046.86 |        2.115
+            230 | Manhattan | Times Sq/Theatre District    |        3057 |     99239.31 |        4.544
+            170 | Manhattan | Murray Hill                  |        2945 |     69148.65 |        2.679
+(10 rows)
+
+7. сверяем группировки по всем часам и всем зонам
+source_rows = 100000
+hourly_rows = 100000
+zone_rows = 100000
+source_amount = 3004380.42
+hourly_amount = 3004380.42
+zone_amount = 3004380.42
+hourly_ok = t
+zones_ok = t
+COMMIT
+PART3_COMPLETED
