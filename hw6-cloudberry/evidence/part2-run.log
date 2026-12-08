@@ -1,0 +1,52 @@
+Pager usage is off.
+Part 2: create and load the internal table
+BEGIN
+DO
+psql:/home/team31/hw6-part2-20261208/hw6-cloudberry/sql/04-load-taxi.sql:24: NOTICE:  HEADER means that each one of the data files has a header row
+ source_rows | pickup_at_distinct | pickup_at_nulls 
+-------------+--------------------+-----------------
+      100000 |              63586 |               0
+(1 row)
+
+CREATE TABLE
+psql:/home/team31/hw6-part2-20261208/hw6-cloudberry/sql/04-load-taxi.sql:45: NOTICE:  HEADER means that each one of the data files has a header row
+INSERT 0 100000
+psql:/home/team31/hw6-part2-20261208/hw6-cloudberry/sql/04-load-taxi.sql:87: NOTICE:  HEADER means that each one of the data files has a header row
+psql:/home/team31/hw6-part2-20261208/hw6-cloudberry/sql/04-load-taxi.sql:87: NOTICE:  HEADER means that each one of the data files has a header row
+psql:/home/team31/hw6-part2-20261208/hw6-cloudberry/sql/04-load-taxi.sql:87: NOTICE:  HEADER means that each one of the data files has a header row
+DO
+psql:/home/team31/hw6-part2-20261208/hw6-cloudberry/sql/04-load-taxi.sql:87: NOTICE:  Verified 100000 rows, identical contents, two segments, skew 1.014383
+COMMIT
+Pager usage is off.
+Part 2: row counts, distribution policy, segment balance, database size
+ current_user | current_database 
+--------------+------------------
+ team31       | idp
+(1 row)
+
+ target_rows 
+-------------
+      100000
+(1 row)
+
+    distribution_policy     
+----------------------------
+ DISTRIBUTED BY (pickup_at)
+(1 row)
+
+ segment_id | rows  | percent 
+------------+-------+---------
+          0 | 50357 |  50.357
+          1 | 49643 |  49.643
+(2 rows)
+
+ populated_segments | max_to_min_ratio | distribution_ok 
+--------------------+------------------+-----------------
+                  2 |         1.014383 | t
+(1 row)
+
+ schema_name | table_name  | table_bytes | toast_bytes | additional_bytes | total_bytes | total_size 
+-------------+-------------+-------------+-------------+------------------+-------------+------------
+ team31      | team31_taxi |     7634944 |       98304 |                0 |     7733248 | 7552 kB
+(1 row)
+
