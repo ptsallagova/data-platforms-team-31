@@ -1,0 +1,159 @@
+CSV: /srv/gpfdist/team31/taxi_small.csv | rows=100000 | bytes=7063247
+Pager usage is off.
+BEGIN
+DO
+ db_user | database_name
+---------+---------------
+ team31  | idp
+(1 row)
+
+psql:/home/team31/hw6-part4/sql/part4.sql:26: NOTICE:  HEADER means that each one of the data files has a header row
+psql:/home/team31/hw6-part4/sql/part4.sql:26: NOTICE:  External rows: 100000
+DO
+SELECT 6
+psql:/home/team31/hw6-part4/sql/part4.sql:90: NOTICE:  Verified 100000 internal rows, segments 0/1 and all daily metrics
+DO
+ANALYZE
+ANALYZE
+        taxi_policy         |        daily_policy
+----------------------------+-----------------------------
+ DISTRIBUTED BY (pickup_at) | DISTRIBUTED BY (pickup_day)
+(1 row)
+
+ segment_id | rows  | internal_rows | max_to_min_ratio
+------------+-------+---------------+------------------
+          0 | 50357 |        100000 |         1.014383
+          1 | 49643 |        100000 |         1.014383
+(2 rows)
+
+ daily_rows | dated_days | first_day  |  last_day  | trips_in_mart | revenue_total
+------------+------------+------------+------------+---------------+---------------
+          6 |          6 | 2002-12-31 | 2024-01-03 |        100000 |    3004380.42
+(1 row)
+
+ pickup_day | trip_count |  revenue   | avg_distance
+------------+------------+------------+--------------
+ 2024-01-01 |      70495 | 2142721.65 |        4.227
+ 2024-01-02 |      29491 |  861406.75 |        4.152
+ 2023-12-31 |         10 |     224.62 |        2.601
+ 2002-12-31 |          2 |       0.00 |        0.630
+ 2009-01-01 |          1 |       9.40 |        0.460
+(5 rows)
+
+  table_name  | total_bytes | total_size
+--------------+-------------+------------
+ team31_daily |      163840 | 160 kB
+ team31_taxi  |     7733248 | 7552 kB
+(2 rows)
+
+COMMIT
+ external_table_absent
+-----------------------
+ f
+(1 row)
+
+Temporary CSV present: /srv/gpfdist/team31/taxi_small.csv
+PART4_OK mode=build
+CSV: /srv/gpfdist/team31/taxi_small.csv | rows=100000 | bytes=7063247
+Pager usage is off.
+BEGIN
+DO
+ db_user | database_name
+---------+---------------
+ team31  | idp
+(1 row)
+
+psql:/home/team31/hw6-part4/sql/part4.sql:26: NOTICE:  HEADER means that each one of the data files has a header row
+psql:/home/team31/hw6-part4/sql/part4.sql:26: NOTICE:  External rows: 100000
+DO
+psql:/home/team31/hw6-part4/sql/part4.sql:90: NOTICE:  Verified 100000 internal rows, segments 0/1 and all daily metrics
+DO
+        taxi_policy         |        daily_policy
+----------------------------+-----------------------------
+ DISTRIBUTED BY (pickup_at) | DISTRIBUTED BY (pickup_day)
+(1 row)
+
+ segment_id | rows  | internal_rows | max_to_min_ratio
+------------+-------+---------------+------------------
+          0 | 50357 |        100000 |         1.014383
+          1 | 49643 |        100000 |         1.014383
+(2 rows)
+
+ daily_rows | dated_days | first_day  |  last_day  | trips_in_mart | revenue_total
+------------+------------+------------+------------+---------------+---------------
+          6 |          6 | 2002-12-31 | 2024-01-03 |        100000 |    3004380.42
+(1 row)
+
+ pickup_day | trip_count |  revenue   | avg_distance
+------------+------------+------------+--------------
+ 2024-01-01 |      70495 | 2142721.65 |        4.227
+ 2024-01-02 |      29491 |  861406.75 |        4.152
+ 2023-12-31 |         10 |     224.62 |        2.601
+ 2002-12-31 |          2 |       0.00 |        0.630
+ 2009-01-01 |          1 |       9.40 |        0.460
+(5 rows)
+
+  table_name  | total_bytes | total_size
+--------------+-------------+------------
+ team31_daily |      163840 | 160 kB
+ team31_taxi  |     7733248 | 7552 kB
+(2 rows)
+
+DROP FOREIGN TABLE
+COMMIT
+ external_table_absent
+-----------------------
+ t
+(1 row)
+
+Temporary CSV absent: /srv/gpfdist/team31/taxi_small.csv
+PART4_OK mode=cleanup
+Pager usage is off.
+BEGIN
+DO
+ db_user | database_name
+---------+---------------
+ team31  | idp
+(1 row)
+
+psql:/home/team31/hw6-part4/sql/part4.sql:90: NOTICE:  Verified 100000 internal rows, segments 0/1 and all daily metrics
+DO
+        taxi_policy         |        daily_policy
+----------------------------+-----------------------------
+ DISTRIBUTED BY (pickup_at) | DISTRIBUTED BY (pickup_day)
+(1 row)
+
+ segment_id | rows  | internal_rows | max_to_min_ratio
+------------+-------+---------------+------------------
+          0 | 50357 |        100000 |         1.014383
+          1 | 49643 |        100000 |         1.014383
+(2 rows)
+
+ daily_rows | dated_days | first_day  |  last_day  | trips_in_mart | revenue_total
+------------+------------+------------+------------+---------------+---------------
+          6 |          6 | 2002-12-31 | 2024-01-03 |        100000 |    3004380.42
+(1 row)
+
+ pickup_day | trip_count |  revenue   | avg_distance
+------------+------------+------------+--------------
+ 2024-01-01 |      70495 | 2142721.65 |        4.227
+ 2024-01-02 |      29491 |  861406.75 |        4.152
+ 2023-12-31 |         10 |     224.62 |        2.601
+ 2002-12-31 |          2 |       0.00 |        0.630
+ 2009-01-01 |          1 |       9.40 |        0.460
+(5 rows)
+
+  table_name  | total_bytes | total_size
+--------------+-------------+------------
+ team31_daily |      163840 | 160 kB
+ team31_taxi  |     7733248 | 7552 kB
+(2 rows)
+
+COMMIT
+ external_table_absent
+-----------------------
+ t
+(1 row)
+
+Temporary CSV absent: /srv/gpfdist/team31/taxi_small.csv
+PART4_OK mode=check
